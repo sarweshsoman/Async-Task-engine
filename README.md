@@ -1,6 +1,8 @@
 # Async Task Engine
 
-A production-grade asynchronous job processing platform built with Python, FastAPI, Redis, and asyncio. Similar to a lightweight Celery or AWS SQS worker system.
+A production-grade asynchronous job processing platform built with Python, FastAPI, Redis, and asyncio. It is designed as a lightweight Celery/SQS-style worker system with clear, modular architecture.
+
+Repository: [sarweshsoman/Async-Task-engine](https://github.com/sarweshsoman/Async-Task-engine)
 
 ## Features
 
@@ -60,8 +62,8 @@ Client → API → Redis Queue → Worker → Process Job
 
 ### Redis Data Structure
 
-- `job_queue`: List of pending job IDs (LPUSH/RPOP)
-- `job:{id}`: Hash containing complete job data (JSON)
+- `job_queue`: List of pending job IDs (LPUSH/BRPOP)
+- `job:{id}`: Redis string containing complete job data (JSON)
 - `delayed_queue`: Sorted set for delayed jobs (score = execution timestamp)
 
 ## Quick Start
@@ -75,12 +77,13 @@ Client → API → Redis Queue → Worker → Process Job
 
 1. **Clone and navigate to the project:**
    ```bash
-   cd async-task-engine
+   git clone https://github.com/sarweshsoman/Async-Task-engine.git
+   cd Async-Task-engine
    ```
 
 2. **Start all services:**
    ```bash
-   docker-compose up --build
+   docker compose up --build
    ```
 
    This starts:
@@ -156,7 +159,7 @@ Edit `docker-compose.yml` to customize:
 Run multiple worker containers:
 
 ```bash
-docker-compose up --scale worker=5
+docker compose up --scale worker=5
 ```
 
 This starts 5 worker instances, each processing jobs concurrently.
@@ -198,10 +201,10 @@ wait
 **2. Monitor job processing:**
 ```bash
 # Watch Redis queue length
-docker-compose exec redis redis-cli LLEN job_queue
+docker compose exec redis redis-cli LLEN job_queue
 
 # Check worker logs
-docker-compose logs -f worker
+docker compose logs -f worker
 ```
 
 **3. Measure throughput:**
@@ -344,3 +347,7 @@ Contributions welcome! Please ensure:
 - All async operations are non-blocking
 - Logging is structured and informative
 - Tests are included for new features
+
+## Notes
+
+- `process_job()` in `app/services/worker.py` is intentionally a placeholder to demonstrate orchestration flow. In production, replace it with your domain-specific task handlers.

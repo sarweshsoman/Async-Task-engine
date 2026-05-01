@@ -209,7 +209,7 @@ Lists every config key the app reads (Redis, worker concurrency, max retries, lo
 
 **Redis keys:**
 - **job_queue** — List of job IDs to process now (LPUSH at enqueue, BRPOP at dequeue). **Use case:** FIFO processing; workers block on BRPOP so they don’t busy-loop.
-- **job:{id}** — String (JSON) of the full Job. **Use case:** Persist job payload and status; survive restarts.
+- **job:{id}** — Redis string containing the full Job in JSON format. **Use case:** Persist job payload and status; survive restarts.
 - **delayed_queue** — Sorted set; score = Unix time when the job should run. **Use case:** “Run at time T” without polling; scheduler and dequeue logic use ZRANGEBYSCORE to find ready jobs.
 
 - **__init__** — `redis = None`, `_connection_lock = asyncio.Lock()`. **Use case:** Lazy connection and thread-safe singleton (double-checked lock in `connect()`).

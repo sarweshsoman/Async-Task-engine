@@ -34,6 +34,8 @@ services:
       - REDIS_DB=0
       - WORKER_CONCURRENCY=4
       - MAX_RETRIES=3
+      - STALE_JOB_TIMEOUT_SECONDS=300
+      - SCHEDULER_CHECK_INTERVAL=1.0
       - LOG_LEVEL=INFO
     depends_on:
       redis:
